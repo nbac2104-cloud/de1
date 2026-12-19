@@ -56,6 +56,10 @@ public static class ServiceDefaultsExtensions
         {
             Predicate = check => check.Tags.Contains("live")
         });
+        app.MapHealthChecks("/health/ready", new HealthCheckOptions
+        {
+            Predicate = check => check.Tags.Contains("ready")
+        });
 
         return app;
     }

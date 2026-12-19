@@ -38,10 +38,11 @@ Vòng đời đơn hàng: `Pending → Processing → Completed | Failed`.
 | `BuildingBlocks.Redis` (distributed lock, cache, idempotency, Redis health) | Đã viết, build OK |
 | `BuildingBlocks.Web` (correlation middleware, exception handler, liveness/readiness) | Đã viết, build OK |
 | `BuildingBlocks.Persistence` (Transactional Outbox, EF store, outbox publisher) | Tuần 6 – đã khởi tạo |
+| Resilience (Polly retry, timeout, jitter) và RabbitMQ health | Tuần 7 – đã khởi tạo |
 | `Order.API`, `Order.Worker`, `Notification.Service`, `Gateway` (YARP) | **Chưa làm** |
 | `docker-compose.yml`, file `.sln` | Đã khởi tạo |
 | unit test | Chưa làm |
-| Tuần 7–9 (Polly, Health Checks, Chaos testing, JWT, OpenTelemetry, k6) | Chưa bắt đầu |
+| Tuần 8–9 (JWT, OpenTelemetry, k6) | Chưa bắt đầu |
 
 > README này sẽ được cập nhật khi các service được hoàn thiện.
 

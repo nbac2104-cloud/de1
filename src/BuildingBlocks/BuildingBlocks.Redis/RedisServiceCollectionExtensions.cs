@@ -1,6 +1,8 @@
 using BuildingBlocks.Redis.Locking;
 using BuildingBlocks.Redis.Caching;
 using BuildingBlocks.Redis.Idempotency;
+using BuildingBlocks.Redis.Health;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -61,4 +63,8 @@ public static class RedisServiceCollectionExtensions
         return services;
     }
 
+    public static IHealthChecksBuilder AddRedisHealthCheck(
+        this IHealthChecksBuilder checks,
+        string name = "redis")
+        => checks.AddCheck<RedisHealthCheck>(name, tags: ["ready"]);
 }

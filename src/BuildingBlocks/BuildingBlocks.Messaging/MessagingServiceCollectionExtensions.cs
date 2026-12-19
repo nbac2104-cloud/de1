@@ -5,6 +5,9 @@ using BuildingBlocks.Messaging.Connection;
 using BuildingBlocks.Messaging.Consuming;
 using BuildingBlocks.Messaging.Publishing;
 using BuildingBlocks.Messaging.Topology;
+using BuildingBlocks.Messaging.Resilience;
+using BuildingBlocks.Messaging.Health;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -26,6 +29,9 @@ public static class MessagingServiceCollectionExtensions
         services.TryAddSingleton<IRabbitMqConnectionProvider, RabbitMqConnectionProvider>();
         services.TryAddSingleton<RabbitMqPublisher>();
         services.TryAddSingleton<IMessagePublisher>(sp => sp.GetRequiredService<RabbitMqPublisher>());
+        services.TryAddSingleton<IRawMessagePublisher>(sp => sp.GetRequiredService<RabbitMqPublisher>());
+        services.AddOptions<ResilienceOptions>().Bind(configuration.GetSection(ResilienceOptions.SectionName));
+        services.TryAddSingleton<IResilienceExecutor, PollyResilienceExecutor>();
 
         if (services.All(d => d.ServiceType != typeof(TopologyRegistry)))
         {
@@ -73,4 +79,9 @@ public static class MessagingServiceCollectionExtensions
         services.AddHostedService(sp => ActivatorUtilities.CreateInstance<RabbitMqConsumer<TMessage>>(sp, topology));
         return services;
     }
+
+    public static IHealthChecksBuilder AddRabbitMqHealthCheck(
+        this IHealthChecksBuilder checks,
+        string name = "rabbitmq")
+        => checks.AddCheck<RabbitMqHealthCheck>(name, tags: ["ready"]);
 }
