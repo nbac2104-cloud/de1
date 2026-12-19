@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Primitive dùng chung, không phụ thuộc hạ tầng: Correlation context, Lamport clock, deterministic ids. -->
+  <PropertyGroup>
+    <RootNamespace>BuildingBlocks.Core</RootNamespace>
+  </PropertyGroup>
+</Project>
