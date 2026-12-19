@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- CA1848 (LoggerMessage delegates) & CA2007 (ConfigureAwait) are noise for ASP.NET Core hosts -->
+    <NoWarn>$(NoWarn);CA1848;CA2007;CA1716;CA1711;CA1062;CA1031;CA1724;CA2254;CA1812;CA1515;CA1002;CA2227;CA1056;CA1054;CA1305;CA1307;CA1309;CA1310;CA1863;CA1873</NoWarn>
+  </PropertyGroup>
+</Project>

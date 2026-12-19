@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Published Language (DDD) của hệ thống: chỉ chứa DTO / Integration Events / quy ước đặt tên.
+    KHÔNG phụ thuộc vào bất kỳ hạ tầng nào (RabbitMQ, EF, Redis...) => tính Mở (Openness):
+    bất kỳ service nào (kể cả viết bằng ngôn ngữ khác) chỉ cần tuân thủ JSON schema này là tham gia được.
+  -->
+  <PropertyGroup>
+    <RootNamespace>BuildingBlocks.Contracts</RootNamespace>
+  </PropertyGroup>
+</Project>
