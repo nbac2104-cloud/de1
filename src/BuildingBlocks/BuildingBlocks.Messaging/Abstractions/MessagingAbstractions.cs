@@ -48,6 +48,17 @@ public interface IMessagePublisher
         where TMessage : class;
 }
 
+public interface IRawMessagePublisher
+{
+    Task PublishRawAsync(
+        string exchange,
+        string routingKey,
+        RabbitMQ.Client.BasicProperties properties,
+        ReadOnlyMemory<byte> body,
+        bool mandatory,
+        CancellationToken cancellationToken);
+}
+
 /// <summary>Handler nghiệp vụ cho một loại bản tin. Được resolve trong DI scope riêng cho từng bản tin.</summary>
 public interface IMessageHandler<in TMessage>
     where TMessage : class

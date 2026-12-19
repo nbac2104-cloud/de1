@@ -23,7 +23,7 @@ namespace BuildingBlocks.Messaging.Publishing;
 /// Pool size = mức song song tối đa của publish trong một tiến trình.
 /// </para>
 /// </summary>
-public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
+public sealed class RabbitMqPublisher : IMessagePublisher, IRawMessagePublisher, IAsyncDisposable
 {
     private readonly IRabbitMqConnectionProvider _connectionProvider;
     private readonly RabbitMqOptions _options;

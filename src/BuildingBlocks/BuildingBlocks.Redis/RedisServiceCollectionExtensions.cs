@@ -1,4 +1,6 @@
 using BuildingBlocks.Redis.Locking;
+using BuildingBlocks.Redis.Caching;
+using BuildingBlocks.Redis.Idempotency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -46,4 +48,17 @@ public static class RedisServiceCollectionExtensions
         services.TryAddSingleton<IDistributedLockProvider, RedisDistributedLockProvider>();
         return services;
     }
+
+    public static IServiceCollection AddRedisCache(this IServiceCollection services)
+    {
+        services.TryAddSingleton<ICacheService, RedisCacheService>();
+        return services;
+    }
+
+    public static IServiceCollection AddRedisIdempotency(this IServiceCollection services)
+    {
+        services.TryAddSingleton<IIdempotencyStore, RedisIdempotencyStore>();
+        return services;
+    }
+
 }
